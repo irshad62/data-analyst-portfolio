@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Irshad Alam | Data Analyst Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: #060608;
+      color: #e5e7eb;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .glass-nav {
+      background: rgba(14, 14, 18, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .card-border {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #0d0d11;
+      transition: all 0.3s ease;
+    }
+    .card-border:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-neutral-800 selection:text-white">
+
+  <!-- Fixed Navigation -->
+  <header class="fixed top-5 left-0 right-0 z-50 flex justify-center px-4">
+    <nav class="glass-nav rounded-full px-6 py-2.5 flex items-center gap-6 sm:gap-8 text-xs uppercase tracking-widest text-neutral-400">
+      <span class="text-white font-bold tracking-normal mono">// IRSHAD.ALAM</span>
+      <a href="#hero" class="hover:text-white transition">Home</a>
+      <a href="#skills" class="hover:text-white transition">Skills</a>
+      <a href="#projects" class="hover:text-white transition">Projects</a>
+      <a href="#contact" class="hover:text-white transition">Contact</a>
+      <!-- Clicking Hire Me opens mail client directly -->
+      <a href="mailto:your-email@example.com?subject=Job%20Opportunity:%20Data%20Analyst%20Role" 
+         class="bg-white text-black px-4 py-1.5 rounded-full font-semibold hover:bg-neutral-200 transition">
+        Hire Me
+      </a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="min-h-screen pt-32 pb-20 px-6 max-w-6xl mx-auto flex flex-col justify-center">
+    <div class="flex items-center gap-2 mono text-xs text-neutral-500 mb-6">
+      <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>SYSTEM STATUS: READY FOR ROLES [2026]</span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7">
+        <h2 class="text-xs uppercase tracking-widest text-neutral-400 mb-2 mono">Md Irshad Alam — Data Analyst</h2>
+        <h1 class="text-5xl sm:text-7xl font-bold tracking-tight text-white mb-6 uppercase">
+          Turning Raw Data Into <span class="text-neutral-500">Decisions.</span>
+        </h1>
+        <p class="text-neutral-400 text-sm sm:text-base leading-relaxed max-w-xl mb-8">
+          Specializing in end-to-end data analytics pipelines: querying transactional databases with SQL, automated data transformations in Python, and designing enterprise KPI dashboards in Power BI and Excel.
+        </p>
+
+        <div class="flex flex-wrap gap-4 text-xs mono">
+          <div class="bg-neutral-900 border border-neutral-800 px-4 py-3 rounded-lg">
+            <span class="text-neutral-500 block">CORE EXPERTISE</span>
+            <span class="text-white font-medium">Power BI, SQL, Python</span>
+          </div>
+          <div class="bg-neutral-900 border border-neutral-800 px-4 py-3 rounded-lg">
+            <span class="text-neutral-500 block">CLOUD INFRA</span>
+            <span class="text-white font-medium">Microsoft Azure</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Card (Your Image) -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="card-border rounded-2xl p-4 w-full max-w-sm">
+          <div class="relative aspect-square w-full rounded-xl overflow-hidden bg-neutral-900 flex items-center justify-center">
+            
+            <!-- STEP TO CHANGE IMAGE: 
+                 1. Save your portrait image as "profile.jpg" in the same folder as this index.html file.
+                 2. Or paste an image URL directly into src="...". -->
+            <img 
+              id="profileImg"
+              src="profile.png" 
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80';"
+              alt="Md Irshad Alam" 
+              class="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition duration-500" 
+            />
+
+            <div class="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3 py-1 rounded-md text-[10px] mono border border-white/10">
+              STATUS: AVAILABLE FOR HIRE
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-20 px-6 max-w-6xl mx-auto border-t border-neutral-900">
+    <div class="mono text-xs text-neutral-500 mb-2">// TECHNICAL STACK</div>
+    <h2 class="text-3xl font-bold text-white mb-10">Technologies & Core Tooling</h2>
+
+    <div class="flex flex-wrap gap-3">
+      <span class="card-border px-5 py-2.5 rounded-full text-sm font-medium">Python (Pandas, NumPy)</span>
+      <span class="card-border px-5 py-2.5 rounded-full text-sm font-medium">SQL (Window Functions, CTEs, Joins)</span>
+      <span class="card-border px-5 py-2.5 rounded-full text-sm font-medium">Power BI & DAX</span>
+      <span class="card-border px-5 py-2.5 rounded-full text-sm font-medium">Advanced Excel & Pivot Tables</span>
+      <span class="card-border px-5 py-2.5 rounded-full text-sm font-medium">Microsoft Azure</span>
+      <span class="card-border px-5 py-2.5 rounded-full text-sm font-medium">Data Modeling & Normalization</span>
+      <span class="card-border px-5 py-2.5 rounded-full text-sm font-medium">Interactive Report Visualization</span>
+      <span class="card-border px-5 py-2.5 rounded-full text-sm font-medium">ETL Pipeline Automation</span>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section id="projects" class="py-20 px-6 max-w-6xl mx-auto border-t border-neutral-900">
+    <div class="mono text-xs text-neutral-500 mb-2">// PORTFOLIO WORK</div>
+    <h2 class="text-3xl font-bold text-white mb-10">Featured Data Projects</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="card-border p-6 rounded-xl flex flex-col justify-between">
+        <div>
+          <span class="mono text-xs text-neutral-500 mb-2 block">PROJECT 01 / POWER BI</span>
+          <h3 class="text-lg font-bold text-white mb-2">Executive Sales & Revenue KPI Dashboard</h3>
+          <p class="text-neutral-400 text-xs leading-relaxed mb-6">
+            Multi-page business performance dashboard calculating MoM run rates, profitability variance, and customer cohorts using advanced DAX.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-[11px] mono text-neutral-400">
+          <span class="bg-neutral-900 px-2 py-1 rounded">Power BI</span>
+          <span class="bg-neutral-900 px-2 py-1 rounded">DAX</span>
+          <span class="bg-neutral-900 px-2 py-1 rounded">Excel</span>
+        </div>
+      </div>
+
+      <div class="card-border p-6 rounded-xl flex flex-col justify-between">
+        <div>
+          <span class="mono text-xs text-neutral-500 mb-2 block">PROJECT 02 / SQL </span>
+          <h3 class="text-lg font-bold text-white mb-2">Health Care Data Analysis  </h3>
+          <p class="text-neutral-400 text-xs leading-relaxed mb-6">
+          analytical SQL queries to ingest common patient records how many doctor available at the time, grouping patients into recency, frequency, and patient segments.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-[11px] mono text-neutral-400">
+          <span class="bg-neutral-900 px-2 py-1 rounded">SQL</span>
+          <span class="bg-neutral-900 px-2 py-1 rounded">Azure</span>
+          <span class="bg-neutral-900 px-2 py-1 rounded">ETL</span>
+        </div>
+      </div>
+
+      <div class="card-border p-6 rounded-xl flex flex-col justify-between">
+        <div>
+          <span class="mono text-xs text-neutral-500 mb-2 block">PROJECT 03 / PYTHON</span>
+          <h3 class="text-lg font-bold text-white mb-2">Automated Data Cleansing & Financial Reporting</h3>
+          <p class="text-neutral-400 text-xs leading-relaxed mb-6">
+            Python script leveraging Pandas and OpenPyXL to ingest disparate spreadsheets, reconcile ledgers, and auto-export clean pivot tables.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-[11px] mono text-neutral-400">
+          <span class="bg-neutral-900 px-2 py-1 rounded">Python</span>
+          <span class="bg-neutral-900 px-2 py-1 rounded">Pandas</span>
+          <span class="bg-neutral-900 px-2 py-1 rounded">Excel Automation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Dispatch Terminal / Contact Section -->
+  <section id="contact" class="py-20 px-6 max-w-6xl mx-auto border-t border-neutral-900">
+    <div class="mono text-xs text-neutral-500 mb-2">// LIVE DISPATCH NODE</div>
+    <h2 class="text-3xl font-bold text-white mb-8">Initiate Connection</h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-5 mono text-xs text-neutral-400 space-y-4">
+        <p class="text-neutral-300">Available for entry-level Data Analyst, Junior Business Analyst, and BI Developer positions.</p>
+        <div class="border border-neutral-800 p-4 rounded bg-neutral-950">
+          <p class="text-neutral-500">// PAYLOAD SCHEMA</p>
+          <p class="text-emerald-400">status: "Ready for employment"</p>
+          <p class="text-neutral-400">relocation: true</p>
+          <p class="text-neutral-400">location: "Open / Remote"</p>
+        </div>
+      </div>
+
+      <!-- Functional Formspree Form -->
+      <div class="lg:col-span-7">
+        <form 
+          id="contactForm" 
+          action="https://formspree.io/f/YOUR_FORMSPREE_ID" 
+          method="POST" 
+          class="space-y-4"
+        >
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input 
+              type="text" 
+              name="name" 
+              required 
+              placeholder="Your Name / Recruiter" 
+              class="bg-neutral-950 border border-neutral-800 rounded px-4 py-3 text-sm focus:border-neutral-500 focus:outline-none" 
+            />
+            <input 
+              type="text" 
+              name="company" 
+              placeholder="Company Name" 
+              class="bg-neutral-950 border border-neutral-800 rounded px-4 py-3 text-sm focus:border-neutral-500 focus:outline-none" 
+            />
+          </div>
+          <input 
+            type="email" 
+            name="email" 
+            required 
+            placeholder="Work Email" 
+            class="w-full bg-neutral-950 border border-neutral-800 rounded px-4 py-3 text-sm focus:border-neutral-500 focus:outline-none" 
+          />
+          <textarea 
+            name="message" 
+            rows="4" 
+            required 
+            placeholder="Job details, role description, or connection request..." 
+            class="w-full bg-neutral-950 border border-neutral-800 rounded px-4 py-3 text-sm focus:border-neutral-500 focus:outline-none"
+          ></textarea>
+
+          <button 
+            type="submit" 
+            id="submitBtn"
+            class="w-full py-3 bg-white text-black font-semibold rounded hover:bg-neutral-200 transition text-sm cursor-pointer"
+          >
+            Send Hiring Dispatch
+          </button>
+          
+          <div id="statusMsg" class="hidden mono text-xs text-emerald-400 text-center pt-2">
+            ✓ Message transmitted. You will receive a direct reply shortly.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-neutral-900 py-8 px-6 text-center mono text-xs text-neutral-600">
+    © 2026 Md Irshad Alam. Built for Data Analytics & Insights.
+  </footer>
+
+  <script>
+    // Asynchronous Form Handler to keep the user on the page without redirecting
+    const form = document.getElementById('contactForm');
+    const statusMsg = document.getElementById('statusMsg');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async function(e) {
+      // Check if Formspree ID is set; if not, notify the user to configure it
+      if (form.action.includes("YOUR_FORMSPREE_ID")) {
+        e.preventDefault();
+        alert("Setup Note: Sign up free at formspree.io and paste your form ID into action='https://formspree.io/f/YOUR_FORMSPREE_ID'");
+        return;
+      }
+
+      e.preventDefault();
+      submitBtn.innerText = "Transmitting...";
+      submitBtn.disabled = true;
+
+      const data = new FormData(form);
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          statusMsg.classList.remove('hidden');
+          form.reset();
+          submitBtn.innerText = "Dispatch Sent";
+        } else {
+          submitBtn.innerText = "Error - Try Direct Email";
+          submitBtn.disabled = false;
+        }
+      } catch (err) {
+        submitBtn.innerText = "Error - Try Direct Email";
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
