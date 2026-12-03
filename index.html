@@ -287,6 +287,70 @@
             margin-top: 0.4rem;
         }
 
+        /* Experience Section */
+        .experience-card {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            backdrop-filter: blur(10px);
+            border-left: 4px solid var(--accent-primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .exp-title h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.25srem;
+        }
+
+        .exp-company {
+            color: var(--accent-primary);
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .exp-duration {
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent-primary);
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-family: 'Fira Code', monospace;
+            font-weight: 500;
+        }
+
+        .exp-details {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .exp-details li {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .exp-details li i {
+            color: var(--success);
+            margin-top: 0.3rem;
+            flex-shrink: 0;
+        }
+
         /* Skills Grid */
         .skills-grid {
             display: grid;
@@ -447,7 +511,7 @@
 
         /* Education & Availability */
         .edu-card {
-            max-width: 850px;
+            max-width: 900px;
             margin: 0 auto;
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -577,6 +641,70 @@
                 display: block;
             }
         }
+    
+        /* Professional light theme: visual styling only; content and layout unchanged */
+        :root {
+            --bg-primary: #f7f9fc;
+            --bg-secondary: #eef3f8;
+            --bg-card: #ffffff;
+            --accent-primary: #1769aa;
+            --accent-secondary: #4f46e5;
+            --accent-glow: rgba(23, 105, 170, 0.16);
+            --text-primary: #172033;
+            --text-secondary: #5b6575;
+            --border-color: rgba(23, 42, 69, 0.13);
+            --success: #059669;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(23, 105, 170, 0.045) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(79, 70, 229, 0.04) 0%, transparent 40%);
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 4px 18px rgba(23, 42, 69, 0.05);
+        }
+
+        .experience-card, .skill-card, .project-card, .edu-card, .contact-box {
+            background: #ffffff;
+            box-shadow: 0 8px 26px rgba(23, 42, 69, 0.055);
+        }
+
+        .exp-details li, .kpi-list li {
+            color: #475569;
+        }
+
+        .skill-tag {
+            background: #f1f5f9;
+            color: #263449;
+            border-color: #e2e8f0;
+        }
+
+        .btn-primary, .filter-btn.active, .filter-btn:hover {
+            color: #ffffff;
+        }
+
+        .btn-outline {
+            color: var(--text-primary);
+            border-color: #cbd5e1;
+        }
+
+        .edu-badge {
+            background: rgba(79, 70, 229, 0.09);
+            color: #4338ca;
+        }
+
+        .photo-frame img {
+            background-color: var(--bg-secondary);
+        }
+
+        footer {
+            background: rgba(238, 243, 248, 0.55);
+        }
+
     </style>
 </head>
 <body>
@@ -586,6 +714,7 @@
         <div class="logo">Irshad.Analytics</div>
         <ul class="nav-links" id="navLinks">
             <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#education">Education</a></li>
@@ -606,11 +735,11 @@
             <h1>Hi, I'm <span>Md Irshad Alam</span></h1>
             <div class="typing-wrapper" id="typingText"></div>
             <p>
-                Detail-oriented and analytical fresher skilled in transforming raw datasets into actionable business insights. Proficient in <strong>Python (NumPy, Pandas, Seaborn), SQL, Power BI, Power Query, and Advanced Excel</strong>, with hands-on project experience building interactive KPI dashboards, analyzing customer churn, tracking product return losses, and writing complex SQL queries for healthcare operations.
+                Results-driven Data Analyst with real-world internship experience handling messy datasets, building MIS reports, and working with modern cloud data pipelines. Proficient in <strong>Azure Data Factory, Python (Pandas, NumPy, Seaborn), SQL, Power BI, and Advanced Excel</strong>. Adept at turning raw operational data into strategic business insights.
             </p>
             <div class="meta-tags">
                 <span><i class="fas fa-map-marker-alt"></i> Kolkata, West Bengal</span>
-                <span><i class="fas fa-briefcase"></i> Immediate Joiner</span>
+                <span><i class="fas fa-briefcase"></i> 3 Months Internship Exp.</span>
                 <span><i class="fas fa-laptop-house"></i> Hybrid / On-Site / Remote</span>
             </div>
             <div class="hero-btns">
@@ -627,14 +756,50 @@
         </div>
     </section>
 
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="section-header">
+            <span>Professional Journey</span>
+            <h2>Work Experience</h2>
+        </div>
+
+        <div class="experience-card">
+            <div class="exp-header">
+                <div class="exp-title">
+                    <h3>Data Analyst Intern</h3>
+                    <div class="exp-company">eSparks IT Solutions</div>
+                </div>
+                <div class="exp-duration"><i class="far fa-calendar-alt"></i> 3 Months</div>
+            </div>
+            <ul class="exp-details">
+                <li><i class="fas fa-check-circle"></i><span>Worked extensively with <strong>real-world business datasets</strong>, performing rigorous data cleaning, transformation, and Exploratory Data Analysis (EDA).</span></li>
+                <li><i class="fas fa-check-circle"></i><span>Designed and generated comprehensive operational <strong>MIS reports</strong> to support data-driven decision-making processes.</span></li>
+                <li><i class="fas fa-check-circle"></i><span>Gained hands-on cloud analytics experience utilizing <strong>Azure Data Factory (ADF)</strong>, configuring data pipelines, interacting with Data Lakes, and setting up Data Warehouse structures.</span></li>
+            </ul>
+        </div>
+    </section>
+
     <!-- Technical Skills Section -->
     <section id="skills">
         <div class="section-header">
             <span>Technical Stack</span>
-            <h2>Core Analytics & Reporting Skills</h2>
+            <h2>Core Analytics & Cloud Skills</h2>
         </div>
 
         <div class="skills-grid">
+            <!-- Cloud & Data Engineering -->
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-cloud"></i></div>
+                <h3>Cloud & Data Engineering</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Azure Data Factory</span>
+                    <span class="skill-tag">Data Lake</span>
+                    <span class="skill-tag">ETL Pipelines</span>
+                    <span class="skill-tag">Data Warehouse</span>
+                    <span class="skill-tag">Cloud Storage</span>
+                </div>
+            </div>
+
             <!-- Python for Data Analytics -->
             <div class="skill-card">
                 <div class="skill-icon"><i class="fab fa-python"></i></div>
@@ -645,49 +810,45 @@
                     <span class="skill-tag">Pandas</span>
                     <span class="skill-tag">Seaborn</span>
                     <span class="skill-tag">Data Cleaning</span>
-                    <span class="skill-tag">Exploratory Data Analysis (EDA)</span>
+                    <span class="skill-tag">EDA</span>
                 </div>
             </div>
 
             <!-- Power BI -->
             <div class="skill-card">
                 <div class="skill-icon"><i class="fas fa-chart-bar"></i></div>
-                <h3>Power BI & Data Visualization</h3>
+                <h3>Power BI & Visualization</h3>
                 <div class="skill-tags">
                     <span class="skill-tag">Power BI Desktop</span>
                     <span class="skill-tag">Power Query (ETL)</span>
                     <span class="skill-tag">Data Modeling</span>
                     <span class="skill-tag">Interactive Dashboards</span>
                     <span class="skill-tag">KPI Tracking</span>
-                    <span class="skill-tag">Drill-Through Reports</span>
                 </div>
             </div>
 
             <!-- SQL -->
             <div class="skill-card">
                 <div class="skill-icon"><i class="fas fa-database"></i></div>
-                <h3>SQL & Database Querying</h3>
+                <h3>SQL & Querying</h3>
                 <div class="skill-tags">
                     <span class="skill-tag">Complex Joins</span>
-                    <span class="skill-tag">CTEs (Common Table Expressions)</span>
+                    <span class="skill-tag">CTEs</span>
                     <span class="skill-tag">Subqueries</span>
                     <span class="skill-tag">Window Functions (RANK)</span>
-                    <span class="skill-tag">Aggregations & Group By</span>
-                    <span class="skill-tag">Data Extraction</span>
+                    <span class="skill-tag">Aggregations</span>
                 </div>
             </div>
 
             <!-- Excel & MIS -->
             <div class="skill-card">
                 <div class="skill-icon"><i class="fas fa-file-excel"></i></div>
-                <h3>Advanced Excel & MIS Reporting</h3>
+                <h3>Advanced Excel & MIS</h3>
                 <div class="skill-tags">
                     <span class="skill-tag">Pivot Tables</span>
                     <span class="skill-tag">Dynamic Charts</span>
                     <span class="skill-tag">XLOOKUP / VLOOKUP</span>
-                    <span class="skill-tag">Data Cleaning</span>
                     <span class="skill-tag">MIS Automation</span>
-                    <span class="skill-tag">Conditional Formatting</span>
                 </div>
             </div>
         </div>
@@ -778,8 +939,7 @@
             <div class="contact-box">
                 <i class="fas fa-phone-alt"></i>
                 <h4>Phone / WhatsApp</h4>
-                <!-- Update with your real phone number -->
-                <a href="tel:+918240613862">+91 82406 13862</a>
+                <a href="tel:+918240623862">+91 8240623862</a>
             </div>
 
             <div class="contact-box">
@@ -821,7 +981,6 @@
         const roles = [
             "Data Analyst",
             "Business Analyst",
-            "BI Developer",
             "MIS Executive",
             "Power BI Reporting Specialist"
         ];
