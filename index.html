@@ -1,292 +1,881 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Md Irshad Alam | Data Analyst Portfolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    body {
-      font-family: 'Space Grotesk', sans-serif;
-      background-color: #060608;
-      color: #e5e7eb;
-    }
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .glass-nav {
-      background: rgba(14, 14, 18, 0.7);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .card-border {
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: #0d0d11;
-      transition: all 0.3s ease;
-    }
-    .card-border:hover {
-      border-color: rgba(255, 255, 255, 0.25);
-      transform: translateY(-2px);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md Irshad Alam | Data & Business Analyst Portfolio</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0f1c;
+            --bg-secondary: #111827;
+            --bg-card: rgba(30, 41, 59, 0.75);
+            --accent-primary: #38bdf8;
+            --accent-secondary: #818cf8;
+            --accent-glow: rgba(56, 189, 248, 0.25);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: rgba(148, 163, 184, 0.15);
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(129, 140, 248, 0.08) 0%, transparent 40%);
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.1rem 8%;
+            background: rgba(10, 15, 28, 0.95);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            padding: 7.5rem 8% 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+        }
+
+        .hero-content {
+            flex: 1.2;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+
+        .hero h1 {
+            font-size: 3.4rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 0.75rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typing-wrapper {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.25rem;
+            color: var(--accent-primary);
+            margin-bottom: 1.25rem;
+            min-height: 1.8rem;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 620px;
+            margin-bottom: 1.5rem;
+        }
+
+        .meta-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .meta-tags span {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--bg-card);
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .meta-tags i {
+            color: var(--accent-primary);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.85rem 1.75rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #0a0f1c;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-primary);
+            background: rgba(56, 189, 248, 0.08);
+        }
+
+        /* Hero Photo */
+        .hero-image {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            border-radius: 24px;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 35px var(--accent-glow);
+            transition: transform 0.4s ease;
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-6px);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            background-color: var(--bg-secondary);
+            display: block;
+        }
+
+        /* Section Common Styles */
+        section {
+            padding: 5.5rem 8%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header span {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-primary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-top: 0.4rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.8rem;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+        }
+
+        .skill-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .skill-tag {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Projects Section */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.55rem 1.25rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent-primary);
+            color: #0a0f1c;
+            border-color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-secondary);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .project-tool {
+            display: inline-block;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-primary);
+            background: rgba(56, 189, 248, 0.12);
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .kpi-list {
+            list-style: none;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-list li {
+            font-size: 0.92rem;
+            color: #cbd5e1;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            line-height: 1.5;
+        }
+
+        .kpi-list li i {
+            color: var(--success);
+            margin-top: 0.28rem;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .kpi-list li span {
+            flex: 1;
+        }
+
+        .kpi-list li strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Education & Availability */
+        .edu-card {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-primary);
+            border-radius: 14px;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .edu-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .edu-info p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .edu-badge {
+            background: rgba(129, 140, 248, 0.15);
+            color: #a5b4fc;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.75rem;
+            text-align: center;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .contact-box:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-4px);
+        }
+
+        .contact-box i {
+            font-size: 1.6rem;
+            color: var(--accent-primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-box h4 {
+            font-size: 1rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .contact-box p, .contact-box a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.92rem;
+            word-break: break-word;
+        }
+
+        .contact-box a:hover {
+            color: var(--accent-primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 8%;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 6.5rem;
+            }
+            .hero-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .meta-tags, .hero-btns {
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .photo-frame {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-secondary);
+                flex-direction: column;
+                padding: 1.5rem 8%;
+                gap: 1rem;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
 </head>
-<body class="antialiased selection:bg-neutral-800 selection:text-white">
+<body>
 
-  <!-- Fixed Navigation -->
-  <header class="fixed top-5 left-0 right-0 z-50 flex justify-center px-4">
-    <nav class="glass-nav rounded-full px-6 py-2.5 flex items-center gap-6 sm:gap-8 text-xs uppercase tracking-widest text-neutral-400">
-      <span class="text-white font-bold tracking-normal mono">// IRSHAD.ALAM</span>
-      <a href="#hero" class="hover:text-white transition">Home</a>
-      <a href="#skills" class="hover:text-white transition">Skills</a>
-      <a href="#projects" class="hover:text-white transition">Projects</a>
-      <a href="#contact" class="hover:text-white transition">Contact</a>
-      <!-- Clicking Hire Me opens mail client directly -->
-      <a href="mailto:your-email@example.com?subject=Job%20Opportunity:%20Data%20Analyst%20Role" 
-         class="bg-white text-black px-4 py-1.5 rounded-full font-semibold hover:bg-neutral-200 transition">
-        Hire Me
-      </a>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Irshad.Analytics</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
     </nav>
-  </header>
 
-  <!-- Hero Section -->
-  <section id="hero" class="min-h-screen pt-32 pb-20 px-6 max-w-6xl mx-auto flex flex-col justify-center">
-    <div class="flex items-center gap-2 mono text-xs text-neutral-500 mb-6">
-      <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-      <span>SYSTEM STATUS: READY FOR ROLES [2026]</span>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7">
-        <h2 class="text-xs uppercase tracking-widest text-neutral-400 mb-2 mono">Md Irshad Alam — Data Analyst</h2>
-        <h1 class="text-5xl sm:text-7xl font-bold tracking-tight text-white mb-6 uppercase">
-          Turning Raw Data Into <span class="text-neutral-500">Decisions.</span>
-        </h1>
-        <p class="text-neutral-400 text-sm sm:text-base leading-relaxed max-w-xl mb-8">
-          Specializing in end-to-end data analytics pipelines: querying transactional databases with SQL, automated data transformations in Python, and designing enterprise KPI dashboards in Power BI and Excel.
-        </p>
-
-        <div class="flex flex-wrap gap-4 text-xs mono">
-          <div class="bg-neutral-900 border border-neutral-800 px-4 py-3 rounded-lg">
-            <span class="text-neutral-500 block">CORE EXPERTISE</span>
-            <span class="text-white font-medium">Power BI, SQL, Python</span>
-          </div>
-          <div class="bg-neutral-900 border border-neutral-800 px-4 py-3 rounded-lg">
-            <span class="text-neutral-500 block">CLOUD INFRA</span>
-            <span class="text-white font-medium">Microsoft Azure</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hero Visual Card (Your Image) -->
-      <div class="lg:col-span-5 flex justify-center">
-        <div class="card-border rounded-2xl p-4 w-full max-w-sm">
-          <div class="relative aspect-square w-full rounded-xl overflow-hidden bg-neutral-900 flex items-center justify-center">
-            
-            <!-- STEP TO CHANGE IMAGE: 
-                 1. Save your portrait image as "profile.jpg" in the same folder as this index.html file.
-                 2. Or paste an image URL directly into src="...". -->
-            <img 
-              id="profileImg"
-              src="profile.png" 
-              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80';"
-              alt="Md Irshad Alam" 
-              class="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition duration-500" 
-            />
-
-            <div class="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3 py-1 rounded-md text-[10px] mono border border-white/10">
-              STATUS: AVAILABLE FOR HIRE
+    <!-- Hero / About Section -->
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                Open to Work: Hybrid | On-Site | Work From Home
             </div>
-          </div>
+            <h1>Hi, I'm <span>Md Irshad Alam</span></h1>
+            <div class="typing-wrapper" id="typingText"></div>
+            <p>
+                Detail-oriented and analytical fresher skilled in transforming raw datasets into actionable business insights. Proficient in <strong>Python (NumPy, Pandas, Seaborn), SQL, Power BI, Power Query, and Advanced Excel</strong>, with hands-on project experience building interactive KPI dashboards, analyzing customer churn, tracking product return losses, and writing complex SQL queries for healthcare operations.
+            </p>
+            <div class="meta-tags">
+                <span><i class="fas fa-map-marker-alt"></i> Kolkata, West Bengal</span>
+                <span><i class="fas fa-briefcase"></i> Immediate Joiner</span>
+                <span><i class="fas fa-laptop-house"></i> Hybrid / On-Site / Remote</span>
+            </div>
+            <div class="hero-btns">
+                <a href="#projects" class="btn btn-primary"><i class="fas fa-chart-line"></i> View Analytics Projects</a>
+                <a href="#contact" class="btn btn-outline"><i class="fas fa-envelope"></i> Contact Me</a>
+            </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Skills Section -->
-  <section id="skills" class="py-20 px-6 max-w-6xl mx-auto border-t border-neutral-900">
-    <div class="mono text-xs text-neutral-500 mb-2">// TECHNICAL STACK</div>
-    <h2 class="text-3xl font-bold text-white mb-10">Technologies & Core Tooling</h2>
-
-    <div class="flex flex-wrap gap-3">
-      <span class="card-border px-5 py-2.5 rounded-full text-sm font-medium">Python (Pandas, NumPy)</span>
-      <span class="card-border px-5 py-2.5 rounded-full text-sm font-medium">SQL (Window Functions, CTEs, Joins)</span>
-      <span class="card-border px-5 py-2.5 rounded-full text-sm font-medium">Power BI & DAX</span>
-      <span class="card-border px-5 py-2.5 rounded-full text-sm font-medium">Advanced Excel & Pivot Tables</span>
-      <span class="card-border px-5 py-2.5 rounded-full text-sm font-medium">Microsoft Azure</span>
-      <span class="card-border px-5 py-2.5 rounded-full text-sm font-medium">Data Modeling & Normalization</span>
-      <span class="card-border px-5 py-2.5 rounded-full text-sm font-medium">Interactive Report Visualization</span>
-      <span class="card-border px-5 py-2.5 rounded-full text-sm font-medium">ETL Pipeline Automation</span>
-    </div>
-  </section>
-
-  <!-- Featured Projects -->
-  <section id="projects" class="py-20 px-6 max-w-6xl mx-auto border-t border-neutral-900">
-    <div class="mono text-xs text-neutral-500 mb-2">// PORTFOLIO WORK</div>
-    <h2 class="text-3xl font-bold text-white mb-10">Featured Data Projects</h2>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="card-border p-6 rounded-xl flex flex-col justify-between">
-        <div>
-          <span class="mono text-xs text-neutral-500 mb-2 block">PROJECT 01 / POWER BI</span>
-          <h3 class="text-lg font-bold text-white mb-2">Executive Sales & Revenue KPI Dashboard</h3>
-          <p class="text-neutral-400 text-xs leading-relaxed mb-6">
-            Multi-page business performance dashboard calculating MoM run rates, profitability variance, and customer cohorts using advanced DAX.
-          </p>
+        <div class="hero-image">
+            <div class="photo-frame">
+                <!-- Replace 'profile.jpg' with your actual photo file name -->
+                <img src="profile.jpg" alt="Md Irshad Alam - Data Analyst" onerror="this.src='https://via.placeholder.com/320x320/1e293b/38bdf8?text=Md+Irshad+Alam'">
+            </div>
         </div>
-        <div class="flex flex-wrap gap-2 text-[11px] mono text-neutral-400">
-          <span class="bg-neutral-900 px-2 py-1 rounded">Power BI</span>
-          <span class="bg-neutral-900 px-2 py-1 rounded">DAX</span>
-          <span class="bg-neutral-900 px-2 py-1 rounded">Excel</span>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills">
+        <div class="section-header">
+            <span>Technical Stack</span>
+            <h2>Core Analytics & Reporting Skills</h2>
         </div>
-      </div>
 
-      <div class="card-border p-6 rounded-xl flex flex-col justify-between">
-        <div>
-          <span class="mono text-xs text-neutral-500 mb-2 block">PROJECT 02 / SQL </span>
-          <h3 class="text-lg font-bold text-white mb-2">Health Care Data Analysis  </h3>
-          <p class="text-neutral-400 text-xs leading-relaxed mb-6">
-          analytical SQL queries to ingest common patient records how many doctor available at the time, grouping patients into recency, frequency, and patient segments.
-          </p>
+        <div class="skills-grid">
+            <!-- Python for Data Analytics -->
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fab fa-python"></i></div>
+                <h3>Python for Data Analytics</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">NumPy</span>
+                    <span class="skill-tag">Pandas</span>
+                    <span class="skill-tag">Seaborn</span>
+                    <span class="skill-tag">Data Cleaning</span>
+                    <span class="skill-tag">Exploratory Data Analysis (EDA)</span>
+                </div>
+            </div>
+
+            <!-- Power BI -->
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-chart-bar"></i></div>
+                <h3>Power BI & Data Visualization</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Power BI Desktop</span>
+                    <span class="skill-tag">Power Query (ETL)</span>
+                    <span class="skill-tag">Data Modeling</span>
+                    <span class="skill-tag">Interactive Dashboards</span>
+                    <span class="skill-tag">KPI Tracking</span>
+                    <span class="skill-tag">Drill-Through Reports</span>
+                </div>
+            </div>
+
+            <!-- SQL -->
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-database"></i></div>
+                <h3>SQL & Database Querying</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Complex Joins</span>
+                    <span class="skill-tag">CTEs (Common Table Expressions)</span>
+                    <span class="skill-tag">Subqueries</span>
+                    <span class="skill-tag">Window Functions (RANK)</span>
+                    <span class="skill-tag">Aggregations & Group By</span>
+                    <span class="skill-tag">Data Extraction</span>
+                </div>
+            </div>
+
+            <!-- Excel & MIS -->
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-file-excel"></i></div>
+                <h3>Advanced Excel & MIS Reporting</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Pivot Tables</span>
+                    <span class="skill-tag">Dynamic Charts</span>
+                    <span class="skill-tag">XLOOKUP / VLOOKUP</span>
+                    <span class="skill-tag">Data Cleaning</span>
+                    <span class="skill-tag">MIS Automation</span>
+                    <span class="skill-tag">Conditional Formatting</span>
+                </div>
+            </div>
         </div>
-        <div class="flex flex-wrap gap-2 text-[11px] mono text-neutral-400">
-          <span class="bg-neutral-900 px-2 py-1 rounded">SQL</span>
-          <span class="bg-neutral-900 px-2 py-1 rounded">Azure</span>
-          <span class="bg-neutral-900 px-2 py-1 rounded">ETL</span>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="section-header">
+            <span>Case Studies</span>
+            <h2>Featured Data Analytics Projects</h2>
         </div>
-      </div>
 
-      <div class="card-border p-6 rounded-xl flex flex-col justify-between">
-        <div>
-          <span class="mono text-xs text-neutral-500 mb-2 block">PROJECT 03 / PYTHON</span>
-          <h3 class="text-lg font-bold text-white mb-2">Automated Data Cleansing & Financial Reporting</h3>
-          <p class="text-neutral-400 text-xs leading-relaxed mb-6">
-            Python script leveraging Pandas and OpenPyXL to ingest disparate spreadsheets, reconcile ledgers, and auto-export clean pivot tables.
-          </p>
+        <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all">All Projects (3)</button>
+            <button class="filter-btn" data-filter="powerbi">Power BI Dashboards</button>
+            <button class="filter-btn" data-filter="sql">SQL Analytics</button>
         </div>
-        <div class="flex flex-wrap gap-2 text-[11px] mono text-neutral-400">
-          <span class="bg-neutral-900 px-2 py-1 rounded">Python</span>
-          <span class="bg-neutral-900 px-2 py-1 rounded">Pandas</span>
-          <span class="bg-neutral-900 px-2 py-1 rounded">Excel Automation</span>
+
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card" data-category="powerbi">
+                <div>
+                    <span class="project-tool"><i class="fas fa-chart-pie"></i> Power BI • Power Query</span>
+                    <h3>E-Commerce Sales & Customer Churn Analysis</h3>
+                    <p>Built an end-to-end interactive Power BI dashboard to monitor online retail performance, revenue trends, and customer retention behavior.</p>
+                    <ul class="kpi-list">
+                        <li><i class="fas fa-check-circle"></i><span>Tracked <strong>Total Revenue</strong> and <strong>Month-over-Month (MoM) Growth</strong> across product categories.</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Identified <strong>Top-Selling Products</strong> and high-performing regional sales segments.</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Segmented <strong>Churned Customers</strong> based on purchase frequency and recency to highlight retention opportunities.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card" data-category="powerbi">
+                <div>
+                    <span class="project-tool"><i class="fas fa-undo-alt"></i> Power BI • Data Modeling</span>
+                    <h3>Product Return & Revenue Loss Analysis</h3>
+                    <p>Designed a logistics and reverse-supply-chain report to uncover root causes behind product returns and minimize financial leakage.</p>
+                    <ul class="kpi-list">
+                        <li><i class="fas fa-check-circle"></i><span>Analyzed primary <strong>Reasons for Returns</strong> (damaged items, wrong sizing, late delivery).</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Calculated <strong>Return Success Rate</strong> vs. successfully delivered product ratio.</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Quantified exact <strong>Financial Losses</strong> incurred from returned orders to guide quality improvements.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card" data-category="sql">
+                <div>
+                    <span class="project-tool"><i class="fas fa-code"></i> SQL • Joins • CTE • RANK()</span>
+                    <h3>Healthcare Operations & Revenue Analysis</h3>
+                    <p>Queried relational hospital datasets using advanced SQL techniques to optimize doctor allocation, patient retention, and department revenue.</p>
+                    <ul class="kpi-list">
+                        <li><i class="fas fa-check-circle"></i><span>Used <strong>RANK() & CTEs</strong> to identify Top-Performing Doctors and highest-spending patients.</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Tracked <strong>Repeat Patients</strong>, high-frequency diseases, and active doctor availability per disease.</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Aggregated <strong>Total Hospital Revenue</strong> across treatments and doctor shifts using multi-table Joins & Subqueries.</span></li>
+                    </ul>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Live Dispatch Terminal / Contact Section -->
-  <section id="contact" class="py-20 px-6 max-w-6xl mx-auto border-t border-neutral-900">
-    <div class="mono text-xs text-neutral-500 mb-2">// LIVE DISPATCH NODE</div>
-    <h2 class="text-3xl font-bold text-white mb-8">Initiate Connection</h2>
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-      <div class="lg:col-span-5 mono text-xs text-neutral-400 space-y-4">
-        <p class="text-neutral-300">Available for entry-level Data Analyst, Junior Business Analyst, and BI Developer positions.</p>
-        <div class="border border-neutral-800 p-4 rounded bg-neutral-950">
-          <p class="text-neutral-500">// PAYLOAD SCHEMA</p>
-          <p class="text-emerald-400">status: "Ready for employment"</p>
-          <p class="text-neutral-400">relocation: true</p>
-          <p class="text-neutral-400">location: "Open / Remote"</p>
+    <!-- Education Section -->
+    <section id="education">
+        <div class="section-header">
+            <span>Academic Background</span>
+            <h2>Education</h2>
         </div>
-      </div>
 
-      <!-- Functional Formspree Form -->
-      <div class="lg:col-span-7">
-        <form 
-          id="contactForm" 
-          action="https://formspree.io/f/YOUR_FORMSPREE_ID" 
-          method="POST" 
-          class="space-y-4"
-        >
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input 
-              type="text" 
-              name="name" 
-              required 
-              placeholder="Your Name / Recruiter" 
-              class="bg-neutral-950 border border-neutral-800 rounded px-4 py-3 text-sm focus:border-neutral-500 focus:outline-none" 
-            />
-            <input 
-              type="text" 
-              name="company" 
-              placeholder="Company Name" 
-              class="bg-neutral-950 border border-neutral-800 rounded px-4 py-3 text-sm focus:border-neutral-500 focus:outline-none" 
-            />
-          </div>
-          <input 
-            type="email" 
-            name="email" 
-            required 
-            placeholder="Work Email" 
-            class="w-full bg-neutral-950 border border-neutral-800 rounded px-4 py-3 text-sm focus:border-neutral-500 focus:outline-none" 
-          />
-          <textarea 
-            name="message" 
-            rows="4" 
-            required 
-            placeholder="Job details, role description, or connection request..." 
-            class="w-full bg-neutral-950 border border-neutral-800 rounded px-4 py-3 text-sm focus:border-neutral-500 focus:outline-none"
-          ></textarea>
+        <div class="edu-card">
+            <div class="edu-info">
+                <h3>Bachelor's Degree</h3>
+                <p><i class="fas fa-university" style="color: var(--accent-primary); margin-right: 6px;"></i> Swami Vivekanand Subharti University, Meerut, Uttar Pradesh</p>
+            </div>
+            <div class="edu-badge">Completed</div>
+        </div>
+    </section>
 
-          <button 
-            type="submit" 
-            id="submitBtn"
-            class="w-full py-3 bg-white text-black font-semibold rounded hover:bg-neutral-200 transition text-sm cursor-pointer"
-          >
-            Send Hiring Dispatch
-          </button>
-          
-          <div id="statusMsg" class="hidden mono text-xs text-emerald-400 text-center pt-2">
-            ✓ Message transmitted. You will receive a direct reply shortly.
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header">
+            <span>Get In Touch</span>
+            <h2>Contact & Work Preferences</h2>
+        </div>
 
-  <!-- Footer -->
-  <footer class="border-t border-neutral-900 py-8 px-6 text-center mono text-xs text-neutral-600">
-    © 2026 Md Irshad Alam. Built for Data Analytics & Insights.
-  </footer>
+        <div class="contact-grid">
+            <div class="contact-box">
+                <i class="fas fa-phone-alt"></i>
+                <h4>Phone / WhatsApp</h4>
+                <!-- Update with your real phone number -->
+                <a href="tel:+918240613862">+91 82406 13862</a>
+            </div>
 
-  <script>
-    // Asynchronous Form Handler to keep the user on the page without redirecting
-    const form = document.getElementById('contactForm');
-    const statusMsg = document.getElementById('statusMsg');
-    const submitBtn = document.getElementById('submitBtn');
+            <div class="contact-box">
+                <i class="fas fa-envelope"></i>
+                <h4>Email Address</h4>
+                <a href="mailto:irshadalam3860@gmail.com">irshadalam3860@gmail.com</a>
+            </div>
 
-    form.addEventListener('submit', async function(e) {
-      // Check if Formspree ID is set; if not, notify the user to configure it
-      if (form.action.includes("YOUR_FORMSPREE_ID")) {
-        e.preventDefault();
-        alert("Setup Note: Sign up free at formspree.io and paste your form ID into action='https://formspree.io/f/YOUR_FORMSPREE_ID'");
-        return;
-      }
+            <div class="contact-box">
+                <i class="fas fa-map-marked-alt"></i>
+                <h4>Current Location</h4>
+                <p>Kolkata, West Bengal, India</p>
+            </div>
 
-      e.preventDefault();
-      submitBtn.innerText = "Transmitting...";
-      submitBtn.disabled = true;
+            <div class="contact-box">
+                <i class="fas fa-briefcase"></i>
+                <h4>Work Mode</h4>
+                <p>Open to Hybrid, On-Site & Work From Home</p>
+            </div>
+        </div>
+    </section>
 
-      const data = new FormData(form);
-      try {
-        const response = await fetch(form.action, {
-          method: 'POST',
-          body: data,
-          headers: { 'Accept': 'application/json' }
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Md Irshad Alam | Data Analyst • Business Analyst • MIS Executive • Power BI Developer</p>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
         });
 
-        if (response.ok) {
-          statusMsg.classList.remove('hidden');
-          form.reset();
-          submitBtn.innerText = "Dispatch Sent";
-        } else {
-          submitBtn.innerText = "Error - Try Direct Email";
-          submitBtn.disabled = false;
+        // 2. Typing Effect for Target Job Roles
+        const roles = [
+            "Data Analyst",
+            "Business Analyst",
+            "BI Developer",
+            "MIS Executive",
+            "Power BI Reporting Specialist"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typingText');
+
+        function typeRoles() {
+            const currentRole = roles[roleIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = "> " + currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = "> " + currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 50 : 95;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 1800; // Pause at full word
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+
+            setTimeout(typeRoles, speed);
         }
-      } catch (err) {
-        submitBtn.innerText = "Error - Try Direct Email";
-        submitBtn.disabled = false;
-      }
-    });
-  </script>
+        typeRoles();
+
+        // 3. Project Category Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
